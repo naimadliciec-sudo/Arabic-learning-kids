@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Qui est à la porte ?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffcb3d;--ink:#0d3b45;--fox:#c9400f;--paper:#fff8e3;--soft:#fbe6ab;--ok:#1b7f5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:500 16px/1.45 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button{font:700 16px/1.2 "Baloo Bhaijaan 2",system-ui,sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:14px;min-height:46px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fox);outline-offset:3px}
+[hidden]{display:none!important}
+.ar{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-weight:700;direction:rtl}
+#video{background:var(--ink)}#video>div{max-width:820px;margin:auto;aspect-ratio:16/9;min-height:200px;position:relative}#video iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+main{max-width:820px;margin:auto;padding:10px 16px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(23px,6vw,34px);line-height:1.05;font-weight:800;margin:0}#count{font-weight:700;white-space:nowrap}
+.bar{height:8px;background:#e5ab16;border-radius:9px;margin:8px 0 12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.card{background:var(--paper);border-radius:24px;padding:16px}.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}.go{background:var(--fox);color:#fff}
+h2{font-size:24px;line-height:1.1;margin:0}p{margin:6px 0 0}.c{text-align:center}
+#lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}#lgrid button{min-height:58px;font-size:19px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}.seg button{padding:10px 6px}.seg small{display:block;font-weight:500;font-size:13px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#face{display:block;width:100%;height:120px;background:#7fd3dc;border-radius:16px;margin-bottom:12px}
+#q{font-size:22px;font-weight:800;line-height:1.2;margin:0}
+#gap{display:flex;align-items:center;justify-content:center;gap:8px;min-width:150px;width:fit-content;min-height:66px;margin:10px auto 0;padding:4px 18px;border:3px dashed var(--ink);border-radius:16px;background:var(--soft);font-size:32px;line-height:1.6}
+#gap.over{background:var(--bg);border-style:solid}#gap.won{border:0;background:#d8eedd;color:var(--ok)}#gap small{font:500 17px "Baloo Bhaijaan 2",system-ui,sans-serif;color:var(--ink);direction:ltr}
+#chips{direction:rtl;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.chip{background:var(--ink);color:#fff;font:700 27px/1.6 "Noto Naskh Arabic","Geeza Pro",serif;padding:4px 20px;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px;position:relative}
+.lat .chip,#gap.lat{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;font-size:22px;font-weight:700;direction:ltr}.let{width:54px;padding:4px 0}.chip:disabled{opacity:.22}.chip.drag{z-index:9}.chip.no{background:var(--fox);animation:no .1s 4 alternate}@keyframes no{to{translate:7px 0}}
+#msg{min-height:1.45em}
+#words{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#words button{width:100%;height:100%}#words .ar{display:block;font-size:24px;line-height:1.6}#words .miss{background:#f6c3ac}
+.opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin-top:14px}.opt label{display:flex;gap:8px;align-items:center;min-height:44px}.opt input{width:22px;height:22px;accent-color:var(--ink)}.opt span button{background:var(--paper)}
+.fg,.fb,#stars{opacity:0}.glad{--g:1}.sad{--b:1}.glad .fb,.sad .fg{opacity:1}
+.glad .hh{animation:jump .28s 6 alternate ease-out}.sad .hh{animation:shake .12s 8 alternate}.sad .fx{animation:jump .25s 6 alternate}.glad #stars{animation:pop 1.8s}
+@keyframes jump{to{transform:translateY(-10px)}}@keyframes shake{from{transform:translateX(-4px)}to{transform:translateX(4px)}}@keyframes pop{0%{opacity:0;transform:translateY(30px)}25%,75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="video"><div><div id="yt"></div></div></div>
+<main>
+<div class="top"><h1 data-t="title">Qui est à la porte ?</h1><span id="count"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<section class="card" id="langs"><h2>Ta langue maternelle ?</h2><p>Your native language · Tu lengua materna · Deine Muttersprache</p><div id="lgrid"></div></section>
+<section class="card" id="home" hidden><p style="margin:0" data-t="intro"></p>
+<div class="seg" id="levels"><button data-l="1"><span data-t="l1"></span><small data-t="s1"></small></button><button data-l="2"><span data-t="l2"></span><small data-t="s2"></small></button><button data-l="3"><span data-t="l3"></span><small data-t="s3"></small></button></div>
+<div class="row"><button class="go" id="play" data-t="play"></button><button id="chlang" data-t="lang"></button></div></section>
+<section class="card" id="board" hidden>
+<svg id="face" viewBox="0 0 360 112" role="img" aria-label="Deux hérissons et un renard qui réagissent à tes réponses"><defs><g id="hedge"><path d="M-46 30Q-58 2-42-6L-48-22-30-22-28-40-13-32 0-48 13-32 28-40 30-22 48-22 42-6Q58 2 46 30Z" fill="#6b4327"/><ellipse cy="12" rx="32" ry="27" fill="#f4cf9b"/><circle cx="-12" cy="6" r="4.500" fill="#0d3b45"/><circle cx="12" cy="6" r="4.500" fill="#0d3b45"/><circle cy="15" r="6" fill="#3a2114"/><path style="opacity:calc(1 - var(--g,0) - var(--b,0))" d="M-9 24Q0 33 9 24" fill="none" stroke="#3a2114" stroke-width="3" stroke-linecap="round"/><path style="opacity:var(--g,0)" d="M-13 22H13Q10 37 0 37T-13 22Z" fill="#a32a1c"/><g style="opacity:var(--b,0)"><path d="M-9 32Q0 22 9 32M-19-5l11-5M19-5l-11-5" fill="none" stroke="#3a2114" stroke-width="3" stroke-linecap="round"/><path d="M-14 14q-7 11 0 13 7-2 0-13M14 14q-7 11 0 13 7-2 0-13" fill="#3aa5d8"/></g><circle cx="-21" cy="17" r="5" fill="#f09a7a"/><circle cx="21" cy="17" r="5" fill="#f09a7a"/></g>
+</defs>
+<g class="hh"><use href="#hedge" transform="translate(70 66) scale(.95)"/></g><g class="hh"><use href="#hedge" transform="translate(160 72) scale(.8)"/></g>
+<g class="fx"><g transform="translate(-160 -108) scale(.82)"><path d="M484 200 478 150 516 182ZM576 200 584 150 546 182Z" fill="#e8501f"/><path d="M488 186 485 164 503 180ZM574 186 577 164 559 180Z" fill="#3a2114"/>
+<path d="M476 212Q484 176 530 176T584 212Q580 252 512 274 480 254 476 212Z" fill="#e8501f"/><path d="M478 224Q506 222 520 240 548 222 582 222 574 254 512 274 482 254 478 224Z" fill="#fff8e3"/>
+<circle cx="505" cy="214" r="5.500" fill="#0d3b45"/><circle cx="548" cy="213" r="5.500" fill="#0d3b45"/><ellipse cx="512" cy="266" rx="10" ry="8" fill="#3a2114"/><path class="fg" d="M516 270Q540 272 556 248 554 280 516 270Z" fill="#a32a1c"/><path class="fb" d="M520 268Q536 252 552 262" fill="none" stroke="#3a2114" stroke-width="4" stroke-linecap="round"/><path d="M494 202l16-3M541 198l16 4" stroke="#3a2114" stroke-width="4" stroke-linecap="round"/>
+</g></g>
+<g id="stars" fill="#ffcb3d" stroke="#0d3b45" stroke-width="2"><path transform="translate(24 20)" d="M0-12 3-4 12-3 6 3 7 12 0 7-7 12-6 3-12-3-3-4Z"/><path transform="translate(116 16)" d="M0-12 3-4 12-3 6 3 7 12 0 7-7 12-6 3-12-3-3-4Z"/><path transform="translate(206 24)" d="M0-12 3-4 12-3 6 3 7 12 0 7-7 12-6 3-12-3-3-4Z"/></g></svg>
+<div id="ask"><p id="q" class="c"></p><div id="gap" class="ar"></div><div id="chips"></div></div>
+<p id="msg" class="c" aria-live="polite"></p>
+<div class="row"><button class="go" id="next" data-t="next"></button><button id="again" data-t="again"></button><button id="del" data-t="del"></button><button id="idk" data-t="idk"></button><button id="quit" data-t="quit"></button></div></section>
+<section class="card" id="end" hidden><h2 class="c" id="score"></h2><p class="c" data-t="rev"></p><ul id="words"></ul><div class="row"><button class="go" id="replay" data-t="replay"></button><button id="menu" data-t="menu"></button></div></section>
+<div class="opt" id="opts" hidden><label><input type="checkbox" id="slow"><span data-t="slow"></span></label><span><span data-t="off"></span> <button id="om" aria-label="-0,5 s">−</button> <b id="ov"></b> <button id="op" aria-label="+0,5 s">+</button></span></div>
+<p class="c" style="font-size:14px;margin-top:18px"><span data-t="credit"></span> <a href="https://www.youtube.com/watch?v=Gmhk7mWG050" style="color:inherit">Osratouna tv</a></p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),VID='Gmhk7mWG050';
+/* de = début du passage, a = arrêt (secondes dans la vidéo), w = mot, l = phonétique, d = deux intrus [arabe, phonétique] */
+const O=17.2,Q=[
+[2,8.6,'السِّنْجَاب','as-sinjāb',[['الأَرْنَب','al-arnab'],['القِطّ','al-qiṭṭ']],"l'écureuil|the squirrel|la ardilla|das Eichhörnchen"],
+[8.4,10.7,'البَاب','al-bāb',[['البَيْت','al-bayt'],['الشُّبَّاك','ash-shubbāk']],'la porte|the door|la puerta|die Tür'],
+[10.5,13.4,'الجَدَّة','al-jadda',[['الأُخْت','al-ukht'],['العَمَّة','al-ʿamma']],'la grand-mère|the grandmother|la abuela|die Großmutter'],
+[13.2,17.6,'كَعْكَة','kaʿka',[['تُفَّاحَة','tuffāḥa'],['زَهْرَة','zahra']],'un gâteau|a cake|un pastel|ein Kuchen'],
+[17.4,21.8,'الثَّعْلَب','ath-thaʿlab',[['الذِّئْب','adh-dhiʾb'],['الأَسَد','al-asad']],'le renard|the fox|el zorro|der Fuchs'],
+[17.4,26.7,'كَذَّاب','kadhdhāb',[['صَدِيق','ṣadīq'],['طَبِيب','ṭabīb']],'un menteur|a liar|un mentiroso|ein Lügner'],
+[38.4,42,'الجَدّ','al-jadd',[['الأَب','al-ab'],['الأَخ','al-akh']],'le grand-père|the grandfather|el abuelo|der Großvater'],
+[41.5,46.7,'هَدَايَا','hadāyā',[['كُتُب','kutub'],['مَفَاتِيح','mafātīḥ']],'des cadeaux|gifts|regalos|Geschenke'],
+[46.6,50.6,'صَوْت','ṣawt',[['يَد','yad'],['وَجْه','wajh']],'une voix|a voice|una voz|eine Stimme'],
+[50.4,55.7,'أُمّ','umm',[['بِنْت','bint'],['جَار','jār']],'une maman|a mother|una madre|eine Mutter'],
+[68.4,72.4,'أَلْعَاب','alʿāb',[['أَبْوَاب','abwāb'],['أَلْوَان','alwān']],'des jouets|toys|juguetes|Spielzeug'],
+[72,75.7,'مَجَّانِيّ','majjānī',[['غَالٍ','ghālin'],['جَدِيد','jadīd']],'gratuit|free of charge|gratis|kostenlos'],
+[76,84.6,'خَارِج','khārij',[['دَاخِل','dākhil'],['تَحْت','taḥt']],'dehors|outside|fuera|draußen'],
+[96.6,100.6,'العَمّ','al-ʿamm',[['الجَدّ','al-jadd'],['الجَار','al-jār']],"l'oncle|the uncle|el tío|der Onkel"],
+[100.4,104.7,'السِّيرْك','as-sīrk',[['السُّوق','as-sūq'],['المَدْرَسَة','al-madrasa']],'le cirque|the circus|el circo|der Zirkus'],
+[104.6,110.6,'الكَلْب','al-kalb',[['القَلْب','al-qalb'],['الحِصَان','al-ḥiṣān']],'le chien|the dog|el perro|der Hund'],
+[115.6,124.4,'نَفْتَح','naftaḥ',[['نَأْكُل','naʾkul'],['نَلْعَب','nalʿab']],'nous ouvrons|we open|abrimos|wir öffnen']
+];
+const G=['fr','en','es','de'],T={
+fr:{n:'Français',title:'Qui est à la porte ?',intro:"Regarde le dessin animé. La vidéo s'arrête toute seule : trouve le mot arabe pour la faire repartir.",l1:'Débutant',l2:'Moyen',l3:'Difficile',s1:'Phonétique',s2:'Je lis en arabe',s3:"J'écris le mot",play:'Jouer',lang:'Changer de langue',q:'Comment dit-on « @ » ?',watch:'Écoute bien, la vidéo va s\'arrêter…',tap:'Appuie sur lecture dans la vidéo.',next:'Continuer',again:'Revoir le passage',del:'Effacer',idk:'Je ne sais pas',quit:'Arrêter',no:'Pas celui-là. Essaie encore.',yes:'Bravo !',rev:'Touche un mot pour l\'entendre.',replay:'Rejouer',menu:'Changer de niveau',slow:'Vidéo ralentie',off:'Décaler les arrêts',credit:'Chanson et dessin animé :',score:'@ mots trouvés du premier coup',file:'Ce jeu doit être en ligne pour lire la vidéo YouTube : ouvre-le avec son lien.',err:'YouTube n\'a pas pu lire la vidéo ici.'},
+en:{n:'English',title:"Who's at the door?",intro:'Watch the cartoon. The video stops by itself: find the Arabic word to start it again.',l1:'Beginner',l2:'Medium',l3:'Hard',s1:'Phonetics',s2:'I read Arabic',s3:'I write the word',play:'Play',lang:'Change language',q:'How do you say “@”?',watch:'Listen closely, the video is about to stop…',tap:'Press play in the video.',next:'Continue',again:'Watch that part again',del:'Delete',idk:"I don't know",quit:'Stop',no:'Not that one. Try again.',yes:'Well done!',rev:'Tap a word to hear it.',replay:'Play again',menu:'Change level',slow:'Slow video',off:'Shift the stops',credit:'Song and cartoon:',score:'@ words found first time',file:'This game must be online to play the YouTube video: open it with its link.',err:'YouTube could not play the video here.'},
+es:{n:'Español',title:'¿Quién llama a la puerta?',intro:'Mira los dibujos. El vídeo se detiene solo: encuentra la palabra árabe para que siga.',l1:'Principiante',l2:'Medio',l3:'Difícil',s1:'Fonética',s2:'Leo en árabe',s3:'Escribo la palabra',play:'Jugar',lang:'Cambiar de idioma',q:'¿Cómo se dice «@»?',watch:'Escucha bien, el vídeo se va a parar…',tap:'Pulsa reproducir en el vídeo.',next:'Continuar',again:'Ver otra vez esa parte',del:'Borrar',idk:'No lo sé',quit:'Parar',no:'Esa no es. Inténtalo otra vez.',yes:'¡Muy bien!',rev:'Toca una palabra para oírla.',replay:'Jugar otra vez',menu:'Cambiar de nivel',slow:'Vídeo lento',off:'Mover las pausas',credit:'Canción y dibujos:',score:'@ palabras acertadas a la primera',file:'Este juego debe estar en línea para reproducir el vídeo de YouTube: ábrelo con su enlace.',err:'YouTube no ha podido reproducir el vídeo aquí.'},
+de:{n:'Deutsch',title:'Wer ist an der Tür?',intro:'Schau den Zeichentrickfilm. Das Video stoppt von selbst: Finde das arabische Wort, damit es weitergeht.',l1:'Anfänger',l2:'Mittel',l3:'Schwer',s1:'Lautschrift',s2:'Ich lese Arabisch',s3:'Ich schreibe das Wort',play:'Spielen',lang:'Sprache ändern',q:'Wie sagt man „@“?',watch:'Hör gut zu, das Video stoppt gleich…',tap:'Drück im Video auf Wiedergabe.',next:'Weiter',again:'Stelle noch einmal ansehen',del:'Löschen',idk:'Weiß ich nicht',quit:'Beenden',no:'Das ist es nicht. Versuch es noch einmal.',yes:'Super!',rev:'Tippe auf ein Wort, um es zu hören.',replay:'Noch einmal spielen',menu:'Niveau ändern',slow:'Video langsamer',off:'Stopps verschieben',credit:'Lied und Zeichentrick:',score:'@ Wörter auf Anhieb gefunden',file:'Dieses Spiel muss online sein, um das YouTube-Video abzuspielen: Öffne es über seinen Link.',err:'YouTube konnte das Video hier nicht abspielen.'}};
+let S={g:'',level:1,off:0};try{S={...S,...JSON.parse(localStorage.getItem('porte')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('porte',JSON.stringify(S))}catch(e){}};
+const t=k=>(T[S.g]||T.fr)[k],mean=i=>Q[i][5].split('|')[Math.max(0,G.indexOf(S.g))],bare=a=>a.replace(/[\u064B-\u0652\u0670]/g,'');
+let yt,ready=false,i=0,mode='home',typed=[],miss=new Set(),timer;
+const at=x=>x+O+S.off;
+/* lecteur officiel YouTube, jamais recouvert ni modifié */
+if(location.protocol==='file:')setTimeout(()=>{$('home').querySelector('p').textContent=t('file')},50);
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:VID,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{ready=true;rate()},onError:()=>{$('msg').textContent=t('err')},onStateChange:e=>{if(mode==='watch')$('msg').textContent=t(e.data===1?'watch':'tap');if(e.data===0&&i>=Q.length)finish()}}})};
+{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
+const call=(f,...a)=>{try{return ready&&yt[f]?yt[f](...a):null}catch(e){return null}},rate=()=>call('setPlaybackRate',$('slow').checked?.75:1);
+setInterval(()=>{if(mode!=='watch'||call('getPlayerState')!==1)return;const n=call('getCurrentTime');if(i<Q.length&&n>=at(Q[i][1])){call('pauseVideo');ask()}},80);
+function speak(a){try{const v=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(!v.length)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(a);u.voice=v.find(x=>/SA/.test(x.lang))||v[0];u.lang=u.voice.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+let ac;const beep=f=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f.forEach((h,k)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+k*.08;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.25);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.3)})}catch(e){}};
+let mt;const mood=m=>{const c=$('face').classList;clearTimeout(mt);c.remove('glad','sad');void $('face').getBoundingClientRect();c.add(m);mt=setTimeout(()=>c.remove(m),2000)};
+const view=v=>{['langs','home','board','end'].forEach(x=>$(x).hidden=x!==v);$('opts').hidden=v!=='board'};
+const shuf=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function bar(){$('count').textContent=mode==='home'?'':Math.min(i+1,Q.length)+' / '+Q.length;$('prog').style.width=(mode==='home'?0:i/Q.length*100)+'%'}
+function btn(){const a=mode==='ask';$('ask').hidden=mode==='watch';$('next').hidden=mode!=='won';$('again').hidden=mode==='watch';$('idk').hidden=!a;$('del').hidden=!a||S.level!==3;$('chips').hidden=!a;bar()}
+function watch(seek){clearTimeout(timer);mode='watch';view('board');if(seek!=null)call('seekTo',seek,true);rate();call('playVideo');$('msg').textContent=t(call('getPlayerState')===1?'watch':'tap');btn()}
+function ask(){mode='ask';typed=[];const [,,w,l,d]=Q[i];$('q').textContent=t('q').replace('@',mean(i)).replace(/ ([?!:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');$('msg').textContent='';$('chips').innerHTML='';$('chips').className=S.level===1?'lat':'';$('gap').className=S.level===1?'lat':'ar';gap();
+  const c=S.level===3?[...bare(w)].concat(shuf([...'بتجدرسعفكمنهي'].filter(x=>!bare(w).includes(x))).slice(0,2)).map(x=>[x,x]):[[w,l],...d];
+  shuf(c).forEach(([a,p])=>{const b=document.createElement('button');b.className='chip'+(S.level===3?' let':'');b.dataset.a=a;b.textContent=S.level===1?p:a;grab(b);$('chips').append(b)});btn()}
+function gap(){const w=bare(Q[i][2]);$('gap').textContent=S.level===3?typed.map(b=>b.dataset.a).join('')+' '+'·'.repeat(w.length-typed.length):'?'}
+function won(){mode='won';const [,,w,l]=Q[i],g=$('gap');g.className='ar won';g.textContent=w;const s=document.createElement('small');s.textContent=l;g.append(s);$('msg').textContent=t('yes');beep([392,494,587,784]);mood('glad');speak(w);i++;btn();timer=setTimeout(()=>mode==='won'&&watch(),3200)}
+function wrong(){miss.add(i);beep([170,120]);mood('sad');$('msg').textContent=t('no')}
+function put(b){if(mode!=='ask')return;const w=Q[i][2];if(S.level===3){typed.push(b);b.disabled=true;gap();if(typed.length===bare(w).length){if(typed.map(x=>x.dataset.a).join('')===bare(w))won();else{wrong();const k=i;setTimeout(()=>{if(k===i&&mode==='ask'){typed.forEach(x=>x.disabled=false);typed=[];gap()}},700)}}return}
+  if(b.dataset.a===w)won();else{wrong();b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450)}}
+function grab(b){let x,y,m=false,d=false;const over=e=>{const r=$('gap').getBoundingClientRect(),h=e.clientX>r.left-24&&e.clientX<r.right+24&&e.clientY>r.top-24&&e.clientY<r.bottom+24;$('gap').classList.toggle('over',h);return h};
+  b.onpointerdown=e=>{d=true;m=false;x=e.clientX;y=e.clientY;try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointermove=e=>{if(!d)return;const X=e.clientX-x,Y=e.clientY-y;if(!m&&Math.hypot(X,Y)<7)return;m=true;b.classList.add('drag');b.style.transform=`translate(${X}px,${Y}px)`;over(e)};
+  const up=e=>{if(!d)return;d=false;b.classList.remove('drag');b.style.transform='';if(m&&e.type==='pointerup'){const h=over(e);$('gap').classList.remove('over');if(h)put(b)}};b.onpointerup=b.onpointercancel=up;b.onclick=()=>{if(m){m=false;return}put(b)}}
+function finish(){mode='home';view('end');bar();$('prog').style.width='100%';$('score').textContent=t('score').replace('@',(Q.length-miss.size)+' / '+Q.length);$('words').innerHTML='';Q.forEach((q,k)=>{const li=document.createElement('li'),b=document.createElement('button'),a=document.createElement('span');a.className='ar';a.textContent=q[2];b.append(a,q[3],document.createElement('br'),mean(k));if(miss.has(k))b.className='miss';b.onclick=()=>speak(q[2]);li.append(b);$('words').append(li)})}
+function home(v){clearTimeout(timer);mode='home';call('pauseVideo');view(v||'home');bar()}
+function texts(){document.documentElement.lang=S.g||'fr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.title=t('title');$('ov').textContent=(S.off>0?'+':'')+S.off+' s';document.querySelectorAll('#levels button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.level))}
+G.forEach(g=>{const b=document.createElement('button');b.textContent=T[g].n;b.lang=g;b.dataset.g=g;b.onclick=()=>{S.g=g;save();texts();home()};$('lgrid').append(b)});
+document.querySelectorAll('#levels button').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;save();texts()});
+$('play').onclick=$('replay').onclick=()=>{i=0;miss=new Set();watch(at(1));scrollTo(0,0)};$('menu').onclick=$('quit').onclick=()=>home();$('chlang').onclick=()=>home('langs');
+$('next').onclick=()=>watch();$('again').onclick=()=>{if(mode==='won')i--;watch(at(Q[i][0]))};$('del').onclick=()=>{const b=typed.pop();if(b){b.disabled=false;gap()}};$('idk').onclick=()=>{miss.add(i);won();$('msg').textContent=mean(i-1)};
+$('slow').onchange=rate;$('om').onclick=()=>{S.off=Math.max(-5,S.off-.5);save();texts()};$('op').onclick=()=>{S.off=Math.min(5,S.off+.5);save();texts()};
+texts();home(S.g?'home':'langs');
+}
+</script>
+</body>
+</html>
