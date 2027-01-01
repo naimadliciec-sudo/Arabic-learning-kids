@@ -30,6 +30,7 @@ h2{font-size:24px;line-height:1.1;margin:0}p{margin:6px 0 0}.c{text-align:center
 #chips{direction:rtl;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .chip{background:var(--ink);color:#fff;font:700 27px/1.6 "Noto Naskh Arabic","Geeza Pro",serif;padding:4px 20px;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px;position:relative}
 .lat .chip,#gap.lat{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;font-size:22px;font-weight:700;direction:ltr}.let{width:54px;padding:4px 0}.chip:disabled{opacity:.22}.chip.drag{z-index:9}.chip.no{background:var(--fox);animation:no .1s 4 alternate}@keyframes no{to{translate:7px 0}}
+#gap{flex-wrap:wrap;max-width:100%}#gap .hole{background:var(--bg);border-radius:10px;padding:0 10px}
 #msg{min-height:1.45em}
 #words{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#words button{width:100%;height:100%}#words .ar{display:block;font-size:24px;line-height:1.6}#words .miss{background:#f6c3ac}#words .on{background:var(--ink);color:#fff}.fin #video{position:sticky;top:0;z-index:5}@media(min-width:700px){.fin #video>div{max-width:480px}}
 .opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin-top:14px}.opt label{display:flex;gap:8px;align-items:center;min-height:44px}.opt input{width:22px;height:22px;accent-color:var(--ink)}.opt span button{background:var(--paper)}
@@ -67,34 +68,34 @@ h2{font-size:24px;line-height:1.1;margin:0}p{margin:6px 0 0}.c{text-align:center
 <script>
 {
 const $=i=>document.getElementById(i),VID='Gmhk7mWG050';
-/* de = début du passage, a = arrêt (secondes dans la vidéo), w = mot, l = phonétique, d = deux intrus [arabe, phonétique] */
-const O=17.2,Q=[
-[2,8.6,'السِّنْجَاب','as-sinjāb',[['الأَرْنَب','al-arnab'],['القِطّ','al-qiṭṭ']],"l'écureuil|the squirrel|la ardilla|das Eichhörnchen"],
-[8.4,10.7,'البَاب','al-bāb',[['البَيْت','al-bayt'],['الشُّبَّاك','ash-shubbāk']],'la porte|the door|la puerta|die Tür'],
-[10.5,13.4,'الجَدَّة','al-jadda',[['الأُخْت','al-ukht'],['العَمَّة','al-ʿamma']],'la grand-mère|the grandmother|la abuela|die Großmutter'],
-[13.2,17.6,'كَعْكَة','kaʿka',[['تُفَّاحَة','tuffāḥa'],['زَهْرَة','zahra']],'un gâteau|a cake|un pastel|ein Kuchen'],
-[17.4,21.8,'الثَّعْلَب','ath-thaʿlab',[['الذِّئْب','adh-dhiʾb'],['الأَسَد','al-asad']],'le renard|the fox|el zorro|der Fuchs'],
-[17.4,26.7,'كَذَّاب','kadhdhāb',[['صَدِيق','ṣadīq'],['طَبِيب','ṭabīb']],'un menteur|a liar|un mentiroso|ein Lügner'],
-[38.4,42,'الجَدّ','al-jadd',[['الأَب','al-ab'],['الأَخ','al-akh']],'le grand-père|the grandfather|el abuelo|der Großvater'],
-[41.5,46.7,'هَدَايَا','hadāyā',[['كُتُب','kutub'],['مَفَاتِيح','mafātīḥ']],'des cadeaux|gifts|regalos|Geschenke'],
-[46.6,50.6,'صَوْت','ṣawt',[['يَد','yad'],['وَجْه','wajh']],'une voix|a voice|una voz|eine Stimme'],
-[50.4,55.7,'أُمّ','umm',[['بِنْت','bint'],['جَار','jār']],'une maman|a mother|una madre|eine Mutter'],
-[68.4,72.4,'أَلْعَاب','alʿāb',[['أَبْوَاب','abwāb'],['أَلْوَان','alwān']],'des jouets|toys|juguetes|Spielzeug'],
-[72,75.7,'مَجَّانِيّ','majjānī',[['غَالٍ','ghālin'],['جَدِيد','jadīd']],'gratuit|free of charge|gratis|kostenlos'],
-[76,84.6,'خَارِج','khārij',[['دَاخِل','dākhil'],['تَحْت','taḥt']],'dehors|outside|fuera|draußen'],
-[96.6,100.6,'العَمّ','al-ʿamm',[['الجَدّ','al-jadd'],['الجَار','al-jār']],"l'oncle|the uncle|el tío|der Onkel"],
-[100.4,104.7,'السِّيرْك','as-sīrk',[['السُّوق','as-sūq'],['المَدْرَسَة','al-madrasa']],'le cirque|the circus|el circo|der Zirkus'],
-[104.6,110.6,'الكَلْب','al-kalb',[['القَلْب','al-qalb'],['الحِصَان','al-ḥiṣān']],'le chien|the dog|el perro|der Hund'],
-[115.6,124.4,'نَفْتَح','naftaḥ',[['نَأْكُل','naʾkul'],['نَلْعَب','nalʿab']],'nous ouvrons|we open|abrimos|wir öffnen']
+/* secondes réelles de la vidéo : [début du passage, arrêt, mot, phonétique, deux intrus, sens fr|en|es|de, mot à écrire au niveau difficile si c'est une expression] */
+const O=0,Q=[
+[19.2,23.8,'السِّنْجَاب','as-sinjāb',[['الأَرْنَب','al-arnab'],['القِطّ','al-qiṭṭ']],"l'écureuil|the squirrel|la ardilla|das Eichhörnchen"],
+[25.6,27.9,'البَاب','al-bāb',[['البَيْت','al-bayt'],['الشُّبَّاك','ash-shubbāk']],'la porte|the door|la puerta|die Tür'],
+[27.7,29.8,'تِيتَا','tītā',[['مَامَا','māmā'],['بَابَا','bābā']],'mamie|grandma|abuelita|Oma'],
+[29.8,32.8,'عِيد مِيلَاد','ʿīd mīlād',[['عِيد سَعِيد','ʿīd saʿīd'],['يَوْم جَمِيل','yawm jamīl']],'un anniversaire|a birthday|un cumpleaños|ein Geburtstag','مِيلَاد'],
+[34.6,36.8,'الثَّعْلَب','ath-thaʿlab',[['الذِّئْب','adh-dhiʾb'],['الأَسَد','al-asad']],'le renard|the fox|el zorro|der Fuchs'],
+[36.6,38.8,'كَذَّاب','kadhdhāb',[['صَدِيق','ṣadīq'],['طَبِيب','ṭabīb']],'un menteur|a liar|un mentiroso|ein Lügner'],
+[44.4,48.8,'مَنْزِل أُنْثَى السِّنْجَاب','manzil unthā s-sinjāb',[['مَدْرَسَة أُنْثَى السِّنْجَاب','madrasat unthā s-sinjāb'],['مَنْزِل الثَّعْلَب','manzil ath-thaʿlab']],"la maison de la maman écureuil|the mother squirrel's house|la casa de la mamá ardilla|das Haus der Eichhörnchen-Mama",'مَنْزِل'],
+[55.6,58.8,'جِدُّو','jiddū',[['عَمُّو','ʿammū'],['بَابَا','bābā']],'papi|grandpa|abuelito|Opa'],
+[62.6,64.8,'صَوْتُكَ خَشِن','ṣawtuka khashin',[['صَوْتُكَ جَمِيل','ṣawtuka jamīl'],['بَيْتُكَ كَبِير','baytuka kabīr']],'ta voix est rauque|your voice is rough|tu voz es ronca|deine Stimme ist rau','خَشِن'],
+[69.4,72.9,'أَبَدًا أَغْرَاب','abadan aghrāb',[['دَائِمًا أَغْرَاب','dāʾiman aghrāb'],['أَبَدًا أَصْحَاب','abadan aṣḥāb']],"jamais d'inconnus|never strangers|nunca desconocidos|niemals Fremde",'أَبَدًا'],
+[85.6,87.8,'الأَلْعَاب','al-alʿāb',[['الأَبْوَاب','al-abwāb'],['الأَلْوَان','al-alwān']],'les jouets|the toys|los juguetes|das Spielzeug'],
+[93.2,98.8,'خَارِج','khārij',[['دَاخِل','dākhil'],['تَحْت','taḥt']],'dehors|outside|fuera|draußen'],
+[113.4,115.8,'عَمُّو','ʿammū',[['جِدُّو','jiddū'],['تِيتَا','tītā']],'tonton|uncle (familiar)|tito|Onkelchen'],
+[117.6,121.9,'فِي السِّيرْكِ مُهَرِّج','fī s-sīrki muharrij',[['فِي السِّيرْكِ أَسَد','fī s-sīrki asad'],['فِي السُّوقِ مُهَرِّج','fī s-sūqi muharrij']],'au cirque, un clown|at the circus, a clown|en el circo, un payaso|im Zirkus ein Clown','مُهَرِّج'],
+[121.8,127.8,'الكَلْب','al-kalb',[['القَلْب','al-qalb'],['الحِصَان','al-ḥiṣān']],'le chien|the dog|el perro|der Hund'],
+[132.8,141.6,'نَفْتَح هٰذَا البَاب','naftaḥ hādhā l-bāb',[['نَدْخُل هٰذَا البَاب','nadkhul hādhā l-bāb'],['نَفْتَح هٰذَا الكِتَاب','naftaḥ hādhā l-kitāb']],'nous ouvrons cette porte|we open this door|abrimos esta puerta|wir öffnen diese Tür','نَفْتَح']
 ];
 const G=['fr','en','es','de'],T={
 fr:{n:'Français',title:'Qui est à la porte ?',intro:"Regarde le dessin animé. La vidéo s'arrête toute seule : trouve le mot arabe pour la faire repartir.",l1:'Débutant',l2:'Moyen',l3:'Difficile',s1:'Phonétique',s2:'Je lis en arabe',s3:"J'écris le mot",play:'Jouer',lang:'Changer de langue',q:'Comment dit-on « @ » ?',watch:'Écoute bien, la vidéo va s\'arrêter…',tap:'Appuie sur lecture dans la vidéo.',next:'Continuer',again:'Revoir le passage',del:'Effacer',idk:'Je ne sais pas',quit:'Arrêter',no:'Pas celui-là. Essaie encore.',yes:'Bravo !',rev:'Touche un mot pour réentendre son passage dans la chanson.',replay:'Rejouer',menu:'Changer de niveau',slow:'Vidéo ralentie',off:'Décaler les arrêts',credit:'Chanson et dessin animé :',score:'@ mots trouvés du premier coup',file:'Ce jeu doit être en ligne pour lire la vidéo YouTube : ouvre-le avec son lien.',err:'YouTube n\'a pas pu lire la vidéo ici.'},
 en:{n:'English',title:"Who's at the door?",intro:'Watch the cartoon. The video stops by itself: find the Arabic word to start it again.',l1:'Beginner',l2:'Medium',l3:'Hard',s1:'Phonetics',s2:'I read Arabic',s3:'I write the word',play:'Play',lang:'Change language',q:'How do you say “@”?',watch:'Listen closely, the video is about to stop…',tap:'Press play in the video.',next:'Continue',again:'Watch that part again',del:'Delete',idk:"I don't know",quit:'Stop',no:'Not that one. Try again.',yes:'Well done!',rev:'Tap a word to hear its part of the song again.',replay:'Play again',menu:'Change level',slow:'Slow video',off:'Shift the stops',credit:'Song and cartoon:',score:'@ words found first time',file:'This game must be online to play the YouTube video: open it with its link.',err:'YouTube could not play the video here.'},
 es:{n:'Español',title:'¿Quién llama a la puerta?',intro:'Mira los dibujos. El vídeo se detiene solo: encuentra la palabra árabe para que siga.',l1:'Principiante',l2:'Medio',l3:'Difícil',s1:'Fonética',s2:'Leo en árabe',s3:'Escribo la palabra',play:'Jugar',lang:'Cambiar de idioma',q:'¿Cómo se dice «@»?',watch:'Escucha bien, el vídeo se va a parar…',tap:'Pulsa reproducir en el vídeo.',next:'Continuar',again:'Ver otra vez esa parte',del:'Borrar',idk:'No lo sé',quit:'Parar',no:'Esa no es. Inténtalo otra vez.',yes:'¡Muy bien!',rev:'Toca una palabra para volver a oír su parte de la canción.',replay:'Jugar otra vez',menu:'Cambiar de nivel',slow:'Vídeo lento',off:'Mover las pausas',credit:'Canción y dibujos:',score:'@ palabras acertadas a la primera',file:'Este juego debe estar en línea para reproducir el vídeo de YouTube: ábrelo con su enlace.',err:'YouTube no ha podido reproducir el vídeo aquí.'},
 de:{n:'Deutsch',title:'Wer ist an der Tür?',intro:'Schau den Zeichentrickfilm. Das Video stoppt von selbst: Finde das arabische Wort, damit es weitergeht.',l1:'Anfänger',l2:'Mittel',l3:'Schwer',s1:'Lautschrift',s2:'Ich lese Arabisch',s3:'Ich schreibe das Wort',play:'Spielen',lang:'Sprache ändern',q:'Wie sagt man „@“?',watch:'Hör gut zu, das Video stoppt gleich…',tap:'Drück im Video auf Wiedergabe.',next:'Weiter',again:'Stelle noch einmal ansehen',del:'Löschen',idk:'Weiß ich nicht',quit:'Beenden',no:'Das ist es nicht. Versuch es noch einmal.',yes:'Super!',rev:'Tippe auf ein Wort, um seine Stelle im Lied noch einmal zu hören.',replay:'Noch einmal spielen',menu:'Niveau ändern',slow:'Video langsamer',off:'Stopps verschieben',credit:'Lied und Zeichentrick:',score:'@ Wörter auf Anhieb gefunden',file:'Dieses Spiel muss online sein, um das YouTube-Video abzuspielen: Öffne es über seinen Link.',err:'YouTube konnte das Video hier nicht abspielen.'}};
-let S={g:'',level:1,off:0};try{S={...S,...JSON.parse(localStorage.getItem('porte')||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem('porte',JSON.stringify(S))}catch(e){}};
+let S={g:'',level:1,off:0};try{const o=JSON.parse(localStorage.getItem('porte')||'{}');S={...S,g:o.g||'',level:o.level||1,...JSON.parse(localStorage.getItem('porte3')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('porte3',JSON.stringify(S))}catch(e){}};
 const t=k=>(T[S.g]||T.fr)[k],mean=i=>Q[i][5].split('|')[Math.max(0,G.indexOf(S.g))],bare=a=>a.replace(/[\u064B-\u0652\u0670]/g,'');
+const key=i=>Q[i][6]||Q[i][2];
 let yt,ready=false,i=0,mode='home',typed=[],miss=new Set(),timer;
 const at=x=>x+O+S.off;
 /* lecteur officiel YouTube, jamais recouvert ni modifié */
@@ -115,22 +116,22 @@ function bar(){$('count').textContent=mode==='home'?'':Math.min(i+1,Q.length)+' 
 function btn(){const a=mode==='ask';$('ask').hidden=mode==='watch';$('next').hidden=mode!=='won';$('again').hidden=mode==='watch';$('idk').hidden=!a;$('del').hidden=!a||S.level!==3;$('chips').hidden=!a;bar()}
 function watch(seek){stopClip();document.body.classList.remove('fin');clearTimeout(timer);mode='watch';view('board');if(seek!=null)call('seekTo',seek,true);rate();call('playVideo');$('msg').textContent=t(call('getPlayerState')===1?'watch':'tap');btn()}
 function ask(){mode='ask';typed=[];const [,,w,l,d]=Q[i];$('q').textContent=t('q').replace('@',mean(i)).replace(/ ([?!:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');$('msg').textContent='';$('chips').innerHTML='';$('chips').className=S.level===1?'lat':'';$('gap').className=S.level===1?'lat':'ar';gap();
-  const c=S.level===3?[...bare(w)].concat(shuf([...'بتجدرسعفكمنهي'].filter(x=>!bare(w).includes(x))).slice(0,2)).map(x=>[x,x]):[[w,l],...d];
+  const c=S.level===3?[...bare(key(i))].concat(shuf([...'بتجدرسعفكمنهي'].filter(x=>!bare(key(i)).includes(x))).slice(0,2)).map(x=>[x,x]):[[w,l],...d];
   shuf(c).forEach(([a,p])=>{const b=document.createElement('button');b.className='chip'+(S.level===3?' let':'');b.dataset.a=a;b.textContent=S.level===1?p:a;grab(b);$('chips').append(b)});btn()}
-function gap(){const w=bare(Q[i][2]);$('gap').textContent=S.level===3?typed.map(b=>b.dataset.a).join('')+' '+'·'.repeat(w.length-typed.length):'?'}
+function gap(){const w=bare(key(i)),g=$('gap');g.textContent='';if(S.level!==3){g.textContent='?';return}const hole=typed.map(b=>b.dataset.a).join('')+' '+'·'.repeat(w.length-typed.length);Q[i][2].split(' ').forEach(x=>{const e=document.createElement(x===key(i)?'b':'span');e.textContent=x===key(i)?hole:x;if(x===key(i)&&Q[i][6])e.className='hole';g.append(e)})}
 function won(){mode='won';const [,,w,l]=Q[i],g=$('gap');g.className='ar won';g.textContent=w;const s=document.createElement('small');s.textContent=l;g.append(s);$('msg').textContent=t('yes');beep([392,494,587,784]);mood('glad');speak(w);i++;btn();timer=setTimeout(()=>mode==='won'&&watch(),3200)}
 function wrong(){miss.add(i);beep([170,120]);mood('sad');$('msg').textContent=t('no')}
-function put(b){if(mode!=='ask')return;const w=Q[i][2];if(S.level===3){typed.push(b);b.disabled=true;gap();if(typed.length===bare(w).length){if(typed.map(x=>x.dataset.a).join('')===bare(w))won();else{wrong();const k=i;setTimeout(()=>{if(k===i&&mode==='ask'){typed.forEach(x=>x.disabled=false);typed=[];gap()}},700)}}return}
+function put(b){if(mode!=='ask')return;const w=S.level===3?key(i):Q[i][2];if(S.level===3){typed.push(b);b.disabled=true;gap();if(typed.length===bare(w).length){if(typed.map(x=>x.dataset.a).join('')===bare(w))won();else{wrong();const k=i;setTimeout(()=>{if(k===i&&mode==='ask'){typed.forEach(x=>x.disabled=false);typed=[];gap()}},700)}}return}
   if(b.dataset.a===w)won();else{wrong();b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450)}}
 function grab(b){let x,y,m=false,d=false;const over=e=>{const r=$('gap').getBoundingClientRect(),h=e.clientX>r.left-24&&e.clientX<r.right+24&&e.clientY>r.top-24&&e.clientY<r.bottom+24;$('gap').classList.toggle('over',h);return h};
   b.onpointerdown=e=>{d=true;m=false;x=e.clientX;y=e.clientY;try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointermove=e=>{if(!d)return;const X=e.clientX-x,Y=e.clientY-y;if(!m&&Math.hypot(X,Y)<7)return;m=true;b.classList.add('drag');b.style.transform=`translate(${X}px,${Y}px)`;over(e)};
   const up=e=>{if(!d)return;d=false;b.classList.remove('drag');b.style.transform='';if(m&&e.type==='pointerup'){const h=over(e);$('gap').classList.remove('over');if(h)put(b)}};b.onpointerup=b.onpointercancel=up;b.onclick=()=>{if(m){m=false;return}put(b)}}
-function finish(){stopClip();document.body.classList.add('fin');mode='home';view('end');bar();$('prog').style.width='100%';$('score').textContent=t('score').replace('@',(Q.length-miss.size)+' / '+Q.length);$('words').innerHTML='';Q.forEach((q,k)=>{const li=document.createElement('li'),b=document.createElement('button'),a=document.createElement('span');a.className='ar';a.textContent=q[2];b.append(a,q[3],document.createElement('br'),mean(k));if(miss.has(k))b.className='miss';b.onclick=()=>{speechSynthesis?.cancel?.();replayWord(k,b)};li.append(b);$('words').append(li)})}
+function finish(){stopClip();document.body.classList.add('fin');mode='home';view('end');bar();$('prog').style.width='100%';$('score').textContent=t('score').replace('@',(Q.length-miss.size)+' / '+Q.length);$('words').innerHTML='';Q.forEach((q,k)=>{const li=document.createElement('li'),b=document.createElement('button'),a=document.createElement('span');a.className='ar';a.textContent=q[2];b.append(a,q[3],document.createElement('br'),mean(k));if(miss.has(k))b.className='miss';b.onclick=()=>{window.speechSynthesis?.cancel();replayWord(k,b)};li.append(b);$('words').append(li)})}
 function home(v){stopClip();document.body.classList.remove('fin');clearTimeout(timer);mode='home';call('pauseVideo');view(v||'home');bar()}
 function texts(){document.documentElement.lang=S.g||'fr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.title=t('title');$('ov').textContent=(S.off>0?'+':'')+S.off+' s';document.querySelectorAll('#levels button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.level))}
 G.forEach(g=>{const b=document.createElement('button');b.textContent=T[g].n;b.lang=g;b.dataset.g=g;b.onclick=()=>{S.g=g;save();texts();home()};$('lgrid').append(b)});
 document.querySelectorAll('#levels button').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;save();texts()});
-$('play').onclick=$('replay').onclick=()=>{i=0;miss=new Set();watch(at(1));scrollTo(0,0)};$('menu').onclick=$('quit').onclick=()=>home();$('chlang').onclick=()=>home('langs');
+$('play').onclick=$('replay').onclick=()=>{i=0;miss=new Set();watch(at(18.2));scrollTo(0,0)};$('menu').onclick=$('quit').onclick=()=>home();$('chlang').onclick=()=>home('langs');
 $('next').onclick=()=>watch();$('again').onclick=()=>{if(mode==='won')i--;watch(at(Q[i][0]))};$('del').onclick=()=>{const b=typed.pop();if(b){b.disabled=false;gap()}};$('idk').onclick=()=>{miss.add(i);won();$('msg').textContent=mean(i-1)};
 $('slow').onchange=rate;$('om').onclick=()=>{S.off=Math.max(-5,S.off-.5);save();texts()};$('op').onclick=()=>{S.off=Math.min(5,S.off+.5);save();texts()};
 texts();home(S.g?'home':'langs');
